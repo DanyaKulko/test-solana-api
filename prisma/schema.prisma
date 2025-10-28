@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Trade {
+  id        Int      @id @default(autoincrement())
+  user_id   Int
+  token     String
+  side      String // "buy" | "sell"
+  amount    Float
+  price     Float
+  tx_hash   String
+  timestamp DateTime @default(now())
+}
